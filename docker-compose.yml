@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    command: uvicorn tender.api:app --host 0.0.0.0 --port 8000
+    environment:
+      TENDER_OPENSEARCH_URL: http://opensearch:9200
+      TENDER_CATALOG_PATH: /app/data/catalog_items.csv
+    depends_on:
+      - opensearch
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data:ro
+
+  opensearch:
+    image: opensearchproject/opensearch:2.19.0
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: -Xms2g -Xmx2g
+    ports:
+      - "9200:9200"

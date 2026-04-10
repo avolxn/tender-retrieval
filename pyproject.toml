@@ -1,0 +1,41 @@
+[project]
+name = "tender"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "avolxn", email = "vladislav.eldashov@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.118.0",
+    "numpy>=2.0.0",
+    "opensearch-py>=2.5.0",
+    "sentence-transformers>=3.0.0",
+    "tqdm>=4.67.1",
+    "uvicorn>=0.30.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.11.5",
+]
+
+[project.scripts]
+tender-api = "tender.api:run"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "B", "I", "UP"]
+ignore = ["E501", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/build_dense_embeddings.py" = ["E402"]
+"scripts/build_retrieval_eval_dataset.py" = ["E402"]
+
+[build-system]
+requires = ["uv_build>=0.10.9,<0.11.0"]
+build-backend = "uv_build"
